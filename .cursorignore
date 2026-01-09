@@ -1,0 +1,50 @@
+# Add directories or file patterns to ignore during indexing (e.g. foo/ or *.csv)
+# Dependencies
+node_modules/
+jspm_packages/
+
+# Build & Output
+dist/
+build/
+out/
+.next/
+.serverless/
+bin/
+obj/
+#*.txt
+#*.md
+
+# Logs & Runtime
+*.log
+logs/
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Tools
+.vscode/
+.idea/
+.expo/
+.npm/
+.yarn/
+
+# Large Assets & Binaries
+*.mp4
+#*.zip
+*.tar.gz
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.svg
+assets/fonts/
+
+# Environment & Secrets
+.env
+.env.*

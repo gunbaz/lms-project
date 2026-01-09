@@ -1,0 +1,47 @@
+const getInstructorExams = async (req, res) => {
+  try {
+    const instructorId = req.user.id;
+    const limit = parseInt(req.query.limit) || 50;
+    const offset = parseInt(req.query.offset) || 0;
+
+    const result = await pool.query(
+      `SELECT 
+        e.id, 
+        e.title, 
+        e.duration_minutes, 
+        e.created_at, 
+        e.updated_at,
+        e.course_id,
+        c.title as course_title,
+        (SELECT COUNT(*) FROM questions WHERE exam_id = e.id) as question_count
+      FROM exams e
+      JOIN courses c ON e.course_id = c.id
+      WHERE c.instructor_id = $1
+      ORDER BY e.created_at DESC
+      LIMIT $2 OFFSET $3`,
+      [instructorId, limit, offset]
+    );
+
+    const countResult = await pool.query(
+      `SELECT COUNT(e.id) as count
+       FROM exams e
+       JOIN courses c ON e.course_id = c.id
+       WHERE c.instructor_id = $1`,
+      [instructorId]
+    );
+    const total = parseInt(countResult.rows[0].count);
+
+    res.json({
+      exams: result.rows,
+      pagination: {
+        total,
+        limit,
+        offset,
+        hasMore: offset + limit < total
+      }
+    });
+  } catch (error) {
+    console.error('Get instructor exams hatası:', error);
+    res.status(500).json({ error: 'Sınavlar getirilirken bir hata oluştu' });
+  }
+};

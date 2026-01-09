@@ -1,0 +1,60 @@
+1. Genel Web Platformu Özellikleri (Toplam: 7.0 Puan)
+Bu özellikler React.js ve Next.js ($18.x/14.x$) altyapısı ile sunulacaktır
+1. Responsive Tasarım: Tüm ekran boyutlarına uyum (Puan: 1.5) [✓] - Tailwind CSS responsive classes kullanılıyor
+2. SPA Mimarisi: React Router ile tek sayfa uygulama (Puan: 1.2) [✓] - React Router DOM 7.x ile tam implementasyon
+3. PWA Desteği: Service Worker ile offline çalışma kabiliyeti (Puan: 1.0) [✓] - VitePWA plugin + Service Worker mevcut
+4. Tarayıcı Uyumu: Modern tarayıcıların (Chrome, Safari vb.) tümünde çalışma (Puan: 1.0) [✓] - Modern browser desteği var
+5. Performans: Lighthouse skorunun 90+ olması (Puan: 1.0) [-] - Optimizasyonlar yapılmış ama Lighthouse skoru doğrulanmamış
+6. Çoklu Dil: react-i18next ile minimum 3 dil desteği (Puan: 0.8) [✓] - tr, en, de (3 dil) mevcut
+7. Tema Desteği: Açık ve koyu mod seçeneği (Puan: 0.5) [✓] - ThemeContext ile dark mode implementasyonu
+
+2. Ders ve İçerik Yönetimi (Toplam: 8.5 Puan)
+8. Ders Oluşturma: WYSIWYG editör kullanımı (Puan: 1.5) [-] - RichTextEditor component mevcut ama CreateCourse'da sadece textarea kullanılıyor
+9. İçerik Türleri: Video, PDF, SCORM ve H5P desteği (Puan: 1.5) [-] - Video, PDF, YouTube mevcut; SCORM ve H5P eksik
+10. Modül Yapısı: Hiyerarşik içerik organizasyonu (Puan: 1.2) [✓] - Week-based (haftalık) hiyerarşik yapı mevcut
+11. Erişim Kontrolü: Tarih, grup veya şifre kısıtlamaları (Puan: 1.2) [-] - Tarih kısıtlamaları var (start_date, end_date), grup ve şifre kısıtlamaları eksik
+12. Ön Koşullar: Dersler arası bağımlılık tanımlama (Puan: 1.0) [X] - Veritabanı şeması ve kodda ön koşul desteği yok
+13. Sürükle-Bırak: İçerik düzenleme kolaylığı (Puan: 0.8) [-] - Dosya yükleme için drag-drop var, içerik sıralama/reorganizasyon için yok
+14. Ders Kopyalama: Dönemler arası içerik aktarımı (Puan: 0.8) [X] - Ders kopyalama fonksiyonu yok
+15. Şablonlar: Hazır ders yapıları (Puan: 0.5) [X] - Ders şablonu sistemi yok
+
+3. Değerlendirme ve Sınav Araçları (Toplam: 8.0 Puan)
+16. Soru Bankası: Kategori ve etiket yönetimi (Puan: 1.5) [✓] - Soru bankası course bazlı çalışıyor, kategori desteği mevcut
+17. Geniş Soru Yelpazesi: 15+ farklı soru türü desteği (Puan: 1.5) [-] - 6 soru tipi var (multiple_choice, true_false, fill_blank, short_answer, matching, multiple_answer), 15+ için eksik
+18. Otomatik Puanlama: Objektif soruların sistemce değerlendirilmesi (Puan: 1.2) [✓] - calculateScore fonksiyonu ile otomatik puanlama mevcut
+19. Not Defteri: Kapsamlı not ve başarı yönetimi (Puan: 1.2) [✓] - Grades sayfası ve backend'de getGrades fonksiyonu ile not yönetimi mevcut
+20. Rastgele Soru: Soru havuzundan seçim (Puan: 1.0) [✓] - getRandomQuestions endpoint ve frontend entegrasyonu mevcut
+21. Rubrik Sistemi: Açık uçlu sorular için değerlendirme kriterleri (Puan: 1.0) [X] - Rubrik sistemi yok
+22. Plagiarism: Benzerlik ve intihal kontrolü (Puan: 0.6) [X] - Plagiarism kontrolü yok
+
+4. Safe Exam Browser (SEB) ve Proctoring (Toplam: 15.7 Puan)
+Sınav güvenliği modülleri iki ana başlıkta toplanmıştır:
+SEB Temel Özellikler (10.2 Puan)
+23. SEB Algılama ve Kiosk Modu: Tarayıcı doğrulama ve tam ekran kilidi (Her biri Puan: 1.5) [✓] - isSEBBrowser(), isKioskMode(), enterFullscreen() fonksiyonları mevcut
+24. Browser Key ve Uygulama Engeli: Güvenli anahtar ve harici uygulama blokajı (Her biri Puan: 1.2) [-] - Browser Key doğrulama kodu var ama backend endpoint eksik; uygulama engeli kısmen var
+25. Kısıtlamalar: Ekran görüntüsü, Clipboard ve URL filtreleme (Her biri Puan: 1.0) [✓] - disablePrintScreen(), disableClipboard(), URL filtreleme (SEB config'de) mevcut
+26. Config Dosyası: SEB yapılandırma yönetimi (Puan: 1.0) [✓] - sebConfigGenerator.js ile SEB config dosyası oluşturma mevcut
+27. DevTools Engeli: Geliştirici araçlarının kapatılması (Puan: 0.8) [✓] - disableDevTools() fonksiyonu ile F12, Ctrl+Shift+I vb. engelleme mevcut
+
+Proctoring / Gözetleme (5.5 Puan)
+28. Webcam Kaydı: Sınav süresince video kayıt (Puan: 1.0) [-] - ProctorCamera component mevcut ama sadece canlı görüntü, video kayıt ve upload eksik
+29. Kimlik Doğrulama, Yüz Tanıma ve Ekran Kaydı: (Her biri Puan: 0.8) [X] - Kimlik doğrulama, yüz tanıma ve ekran kaydı özellikleri yok
+30. Canlı Gözetleme: Eşzamanlı izleme imkanı (Puan: 0.8) [X] - Canlı gözetleme (real-time monitoring) özelliği yok
+31. Raporlama: Gözetleme sonuçlarının dökümü (Puan: 0.7) [-] - proctoring_videos tablosu var ama raporlama UI'ı eksik
+32. Çoklu Yüz Algılama: Birden fazla kişi uyarısı (Puan: 0.6) [X] - Çoklu yüz algılama özelliği yok
+
+5. Kullanıcı Yönetimi ve Kimlik Doğrulama (Toplam: 10.5 Puan)
+33. Roller: Süper Admin, Yönetici, Eğitmen ve Öğrenci rolleri (Her biri Puan: 1.0) [-] - admin, instructor, student rolleri var; süper admin ve yönetici ayrımı yok
+34. Asistan ve Misafir Rolleri: Sınırlı yetkiler (Puan: 0.6 ve 0.4) [X] - Asistan ve misafir rolleri yok
+35. Auth Yöntemleri: Yerel Auth, LDAP/AD, SSO (SAML) ve 2FA desteği (Her biri Puan: 1.0) [-] - Sadece yerel auth (JWT) mevcut; LDAP/AD, SSO, 2FA eksik
+36. Üçüncü Taraf Giriş: Google ve Microsoft OAuth 2.0 (Puan: 0.8) [X] - OAuth 2.0 entegrasyonu yok
+37. Şifre Politikası: Güvenlik kuralları (Puan: 0.7) [-] - Minimum 6 karakter kontrolü var ama kapsamlı şifre politikası yok
+
+6. Entegrasyonlar ve Güvenlik (Toplam: 16.8 Puan)
+38. Güvenlik: SSL/TLS, AES-256, SQL Injection ve XSS koruması (Her biri Puan: 1.0) [-] - Helmet middleware (XSS koruması), parameterized queries (SQL injection koruması) mevcut; SSL/TLS ve AES-256 encryption backend'de doğrulanmamış
+39. KVKK Uyumu: Veri koruma standartları (Puan: 1.0) [-] - Audit logging mevcut ama KVKK uyumluluk dokümantasyonu ve özel önlemler eksik
+40. E-Öğrenme: SCORM 1.2/2004 ve LTI 1.3 (Her biri Puan: 1.0) [X] - SCORM ve LTI entegrasyonları yok
+41. Canlı Ders: BigBlueButton ve Jitsi Meet entegrasyonu (Her biri Puan: 1.0) [X] - BigBlueButton ve Jitsi Meet entegrasyonları yok
+42. Diğer: Google/Microsoft Workspace (Puan: 0.8), H5P (Puan: 0.8) ve E-posta (Puan: 0.6) [X] - Google/Microsoft Workspace, H5P ve E-posta entegrasyonları yok
+
+NOT: Proje Vite kullanıyor, Next.js değil. React 19.x kullanılıyor (18.x yerine).

@@ -1,0 +1,36 @@
+{
+  "pageDimensions": [
+    1000,
+    1500
+  ],
+  "bubbleDimensions": [
+    30,
+    30
+  ],
+  "fieldBlocks": {
+    "MCQ_Block_Q1_5": {
+      "fieldType": "QTYPE_MCQ5",
+      "fieldLabels": [
+        "q1..5"
+      ],
+      "bubblesGap": 60,
+      "labelsGap": 80,
+      "origin": [
+        200,
+        400
+      ]
+    }
+  },
+  "preProcessors": [
+    {
+      "name": "CropPage",
+      "options": {
+        "morphKernel": [
+          10,
+          10
+        ]
+      }
+    }
+  ]
+}
+
